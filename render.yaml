@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ricochet-robots-server
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: .
+    buildCommand: npm install && cd server && npx tsc
+    startCommand: node server/dist/server/src/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        sync: false   # set manually in Render dashboard: your Vercel URL
